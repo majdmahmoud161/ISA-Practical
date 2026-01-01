@@ -1,0 +1,17 @@
+ //يبني ويطبع مسار الحركات من البداية للنهاية 
+    private void printPath(NextState.State goal) {
+//        قائمة لتجميع الحركات  اللي هنن يسار يمين الى ااخره
+        List<String> path = new ArrayList<>();
+        //يبدأ 
+        NextState.State current = goal;
+        while (current.parent != null) {
+            path.add(current.move);
+            current = current.parent;
+        }
+        Collections.reverse(path);
+        System.out.println("path to solution:");
+        for (String move : path) {
+            System.out.print(move + "\t");
+        }
+        System.out.println("end");
+    }
